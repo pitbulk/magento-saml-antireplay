@@ -45,7 +45,10 @@ interface AssertionRepositoryInterface
 
 
       /**
+       * Removes the assertions stored more than $maxAgeSeconds ago
+       *
+       * @param int $maxAgeSeconds
        * @return int Number of entries removed
        */
-      public function deleteExpired();
+      public function deleteExpired($maxAgeSeconds = 86400);
 }

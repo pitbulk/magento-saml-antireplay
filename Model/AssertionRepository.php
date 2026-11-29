@@ -83,7 +83,7 @@ class AssertionRepository implements AssertionRepositoryInterface
       $assertion = $this->assertionFactory->create();
       $this->assertionResource->loadByAssertionId($assertion, $assertion_id);
       if (! $assertion->getId()) {
-          throw new NoSuchEntityException(__('Unable to find Assertion ID "%1"', $id));
+          throw new NoSuchEntityException(__('Unable to find Assertion ID "%1"', $assertion_id));
       }
       return $assertion;
     }
@@ -124,10 +124,13 @@ class AssertionRepository implements AssertionRepositoryInterface
     }
 
     /**
+     * Removes the assertions stored more than $maxAgeSeconds ago
+     *
+     * @param int $maxAgeSeconds
      * @return int Number of entries removed
      */
-    public function deleteExpired()
+    public function deleteExpired($maxAgeSeconds = 86400)
     {
-        return $this->assertionResource->deleteExpired();
+        return $this->assertionResource->deleteExpired($maxAgeSeconds);
     }
 }
